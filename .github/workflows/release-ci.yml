@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04-4-16
+    runs-on: ubuntu-24.04
     steps:
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -46,7 +46,7 @@ jobs:
       - name: Bake
         uses: docker/bake-action@v7
         with:
-          targets: server,server-slim,server-all-ai,server-nltk,server-pytorch,server-sklearn,server-tensorflow
+          targets: server,server-slim
           files: server.hcl,server-slim.hcl
           pull: true
         env:
